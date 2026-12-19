@@ -1,0 +1,268 @@
+import { Language } from "@/types";
+
+export const dictionaries = {
+  vi: {
+    appName: "GiftNote",
+    appTagline: "Sổ tay cá nhân đa phương tiện, lưu trữ riêng tư trên GitHub của bạn",
+    heroTitle: "Ghi chú chữ, ảnh & video ngắn. Lưu trọn vẹn trên GitHub riêng tư.",
+    heroSubtitle:
+      "Mọi ý tưởng được lưu nháp tức thì 0ms ngay trên trình duyệt, hoạt động mượt cả khi mất mạng và gom gọn thành một Git commit sạch sẽ mỗi khi bạn bấm Push.",
+    loginWithGitHub: "Đăng nhập bằng GitHub",
+    loginPatToggle: "Hoặc kết nối nhanh bằng GitHub Token (khi chạy local chưa tạo OAuth App)",
+    patPlaceholder: "Dán GitHub Personal Access Token (quyền repo)...",
+    patConnectBtn: "Kết nối GitHub",
+    oauthSetupHint:
+      "Chưa cấu hình GITHUB_CLIENT_ID trong .env.local. Bạn có thể tạo GitHub OAuth App trong 1 phút hoặc dán GitHub Token bên dưới để dùng ngay.",
+    featurePrivateTitle: "100% Kho Riêng Tư",
+    featurePrivateDesc: "Tự động lưu vào Private Repository trên tài khoản GitHub của chính bạn. Không qua database trung gian.",
+    featureMediaTitle: "Ảnh WebP & Video Ngắn",
+    featureMediaDesc: "Kéo thả, dán Ctrl+V hoặc mở camera chụp ảnh, quay video ngắn tối đa 25MB đính kèm trực tiếp vào note.",
+    featureAtomicTitle: "Lưu Nháp 0ms & Atomic Push",
+    featureAtomicDesc: "Viết mượt không độ trễ trên IndexedDB. Chủ động bấm Push để gom nhiều thay đổi vào đúng 1 Git commit.",
+
+    // Vault Setup Modal / Screen
+    vaultSetupTitle: "Thiết lập kho lưu trữ GitHub",
+    vaultSetupSubtitle: "Chọn tên Private Repository trên GitHub để lưu toàn bộ ghi chú, ảnh và video ngắn của bạn.",
+    vaultRepoLabel: "Tên Private Repository",
+    vaultRepoHint: "Nếu kho này đã tồn tại trên GitHub của bạn, GiftNote sẽ tự động kết nối và tải dữ liệu về.",
+    vaultConnectBtn: "Khởi tạo & Kết nối Kho",
+    vaultConnecting: "Đang kết nối kho GitHub...",
+
+    // Sidebar & Navigation
+    newNote: "Tạo ghi chú mới",
+    sectionAll: "Tất cả ghi chú",
+    sectionPinned: "Đã ghim",
+    sectionTrash: "Thùng rác",
+    categoriesHeading: "Phân loại",
+    manageCategories: "Quản lý phân loại",
+    addCategory: "Thêm phân loại",
+    clearCategoryFilter: "Bỏ lọc",
+    uncategorized: "Chưa gắn phân loại",
+    logout: "Đăng xuất",
+    installPwa: "Cài đặt App",
+
+    // Topbar, Search, Filter & Sync
+    searchPlaceholder: "Tìm ghi chú theo tiêu đề, nội dung, phân loại (hỗ trợ gõ không dấu)...",
+    pushToGitHub: "Push lên GitHub",
+    pushing: "Đang Push...",
+    pullFromGitHub: "Pull mới nhất",
+    pulling: "Đang Pull...",
+    allSynced: "Đã đồng bộ GitHub",
+    pendingChanges: "thay đổi chưa Push",
+    draftBadge: "Chưa Push",
+    syncedBadge: "Đã lưu GitHub",
+    viewGrid: "Dạng lưới thẻ",
+    viewList: "Dạng danh sách",
+
+    // Media & Sort Filters
+    filterAllMedia: "Mọi định dạng",
+    filterHasImage: "Có ảnh",
+    filterHasVideo: "Có video",
+    filterUncategorized: "Chưa phân loại",
+    sortLabel: "Sắp xếp",
+    sortUpdatedDesc: "Mới cập nhật",
+    sortCreatedDesc: "Mới tạo gần đây",
+    sortCreatedAsc: "Cũ nhất trước",
+    sortTitleAsc: "Tiêu đề A - Z",
+    sortTitleDesc: "Tiêu đề Z - A",
+
+    // Empty States
+    emptyNotesTitle: "Chưa có ghi chú nào ở đây",
+    emptyNotesDesc: "Bấm Tạo ghi chú mới để viết ý tưởng, dán ảnh hoặc quay một đoạn video ngắn.",
+    emptySearchTitle: "Không tìm thấy ghi chú phù hợp",
+    emptySearchDesc: "Thử từ khóa khác hoặc xóa bớt bộ lọc phân loại hiện tại.",
+    emptyTrashTitle: "Thùng rác đang trống",
+    emptyTrashDesc: "Các ghi chú bị xóa sẽ nằm tạm ở đây để bạn khôi phục khi cần trước khi xóa vĩnh viễn.",
+    emptyTrashBtn: "Dọn sạch thùng rác",
+
+    // Note Card & Actions
+    untitledNote: "Ghi chú không tiêu đề",
+    pinnedLabel: "Đã ghim",
+    pinNote: "Ghim lên đầu",
+    unpinNote: "Bỏ ghim",
+    moveToTrash: "Chuyển vào thùng rác",
+    restoreNote: "Khôi phục ghi chú",
+    deleteForever: "Xóa vĩnh viễn",
+    confirmDeleteForever: "Xóa vĩnh viễn ghi chú này? Khi bạn Push lên GitHub, file note và media đính kèm sẽ bị xóa hẳn khỏi kho.",
+    confirmEmptyTrash: "Xóa vĩnh viễn toàn bộ ghi chú trong thùng rác?",
+    exportMarkdown: "Tải file .md",
+    copyMarkdown: "Sao chép nội dung",
+    copiedToast: "Đã sao chép nội dung vào clipboard",
+
+    // Editor
+    editorTitlePlaceholder: "Tiêu đề ghi chú...",
+    editorBodyPlaceholder: "Viết nội dung, tạo danh sách việc cần làm, hoặc dán ảnh / kéo thả video ngắn (<= 25MB) vào đây...",
+    selectCategories: "Gắn phân loại",
+    uploadImage: "Thêm ảnh",
+    uploadVideo: "Thêm video ngắn",
+    openCamera: "Chụp / Quay camera",
+    closeEditor: "Đóng",
+    savedLocally: "Đã tự động lưu nháp trên máy",
+    pushNowSingle: "Push lên GitHub ngay",
+    attachmentsHeading: "Tệp đính kèm trong ghi chú",
+    insertIntoEditor: "Chèn vào bài",
+    removeAttachment: "Gỡ tệp",
+    videoLimitHint: "Hỗ trợ MP4 / WebM tối đa 25MB",
+    processingMedia: "Đang tối ưu ảnh / video...",
+
+    // Camera Modal
+    cameraModalTitle: "Chụp ảnh hoặc Quay video ngắn",
+    cameraPhotoMode: "Chụp ảnh",
+    cameraVideoMode: "Quay video ngắn",
+    cameraTakePhoto: "Chụp ngay",
+    cameraStartRecord: "Bắt đầu quay",
+    cameraStopRecord: "Dừng & Lưu video",
+    cameraSwitchFacing: "Đổi camera",
+    cameraPermissionError: "Không thể truy cập Camera/Micro. Vui lòng cấp quyền trên trình duyệt hoặc chọn tải file từ thiết bị.",
+
+    // Category Manager Modal
+    categoryModalTitle: "Quản lý Phân loại (Categories)",
+    categoryModalDesc: "Một ghi chú có thể gắn nhiều phân loại. Bạn có thể tự do thêm mới, đổi tên, đổi màu, đổi biểu tượng hoặc xóa bất kỳ phân loại nào.",
+    categoryNamePlaceholder: "Tên phân loại mới...",
+    categorySaveBtn: "Lưu",
+    categoryAddBtn: "Tạo phân loại",
+    categoryDeleteConfirm: "Xóa phân loại này? Các ghi chú đang gắn phân loại này vẫn được giữ nguyên an toàn.",
+    categoryColorLabel: "Màu sắc",
+    categoryIconLabel: "Biểu tượng",
+
+    // Sync Notifications
+    pushSuccess: "Đã Push thành công lên GitHub trong 1 commit gọn sạch!",
+    pullSuccess: "Đã đồng bộ dữ liệu mới nhất từ GitHub!",
+    noChangesToPush: "Tất cả thay đổi đều đã được đồng bộ lên GitHub.",
+    videoTooLargeError: "Video vượt quá giới hạn 25MB. Vui lòng chọn video ngắn hơn (khoảng 15 - 60 giây).",
+    unsupportedMediaError: "Định dạng tệp không được hỗ trợ. Vui lòng chọn ảnh hoặc video MP4/WebM.",
+  },
+  en: {
+    appName: "GiftNote",
+    appTagline: "Personal multimedia notes, privately stored on your own GitHub",
+    heroTitle: "Notes with photos & short videos. Owned forever in your private GitHub.",
+    heroSubtitle:
+      "Every thought saves locally in 0ms via IndexedDB, works offline without friction, and bundles cleanly into one atomic Git commit whenever you press Push.",
+    loginWithGitHub: "Continue with GitHub",
+    loginPatToggle: "Or connect directly with a GitHub Token (for quick local dev without OAuth App)",
+    patPlaceholder: "Paste GitHub Personal Access Token (repo scope)...",
+    patConnectBtn: "Connect GitHub",
+    oauthSetupHint:
+      "GITHUB_CLIENT_ID is not configured in .env.local yet. Create a GitHub OAuth App in 1 minute or paste a GitHub Token below to start right away.",
+    featurePrivateTitle: "100% Private Vault",
+    featurePrivateDesc: "Stored directly inside a Private Repository on your GitHub account. Zero third-party database.",
+    featureMediaTitle: "WebP Photos & Short Videos",
+    featureMediaDesc: "Drag & drop, paste with Ctrl+V, or capture photos and short videos up to 25MB directly from your camera.",
+    featureAtomicTitle: "0ms Drafts & Atomic Push",
+    featureAtomicDesc: "Write instantly offline via IndexedDB. Push whenever ready to bundle edits into a single clean Git commit.",
+
+    // Vault Setup
+    vaultSetupTitle: "Configure Your GitHub Vault",
+    vaultSetupSubtitle: "Choose the Private Repository name on your GitHub account to store your notes, photos, and short videos.",
+    vaultRepoLabel: "Private Repository Name",
+    vaultRepoHint: "If this repository already exists on your GitHub, GiftNote will automatically connect and pull your vault.",
+    vaultConnectBtn: "Initialize & Connect Vault",
+    vaultConnecting: "Connecting to GitHub vault...",
+
+    // Sidebar & Navigation
+    newNote: "New Note",
+    sectionAll: "All Notes",
+    sectionPinned: "Pinned",
+    sectionTrash: "Trash",
+    categoriesHeading: "Categories",
+    manageCategories: "Manage categories",
+    addCategory: "New category",
+    clearCategoryFilter: "Clear filter",
+    uncategorized: "Uncategorized",
+    logout: "Sign out",
+    installPwa: "Install App",
+
+    // Topbar, Search, Filter & Sync
+    searchPlaceholder: "Search notes by title, content, or category (diacritic-insensitive)...",
+    pushToGitHub: "Push to GitHub",
+    pushing: "Pushing...",
+    pullFromGitHub: "Pull latest",
+    pulling: "Pulling...",
+    allSynced: "Synced with GitHub",
+    pendingChanges: "unpushed changes",
+    draftBadge: "Unpushed",
+    syncedBadge: "On GitHub",
+    viewGrid: "Card grid view",
+    viewList: "List view",
+
+    // Media & Sort Filters
+    filterAllMedia: "All types",
+    filterHasImage: "With photos",
+    filterHasVideo: "With video",
+    filterUncategorized: "Uncategorized",
+    sortLabel: "Sort",
+    sortUpdatedDesc: "Recently updated",
+    sortCreatedDesc: "Newest created",
+    sortCreatedAsc: "Oldest first",
+    sortTitleAsc: "Title A - Z",
+    sortTitleDesc: "Title Z - A",
+
+    // Empty States
+    emptyNotesTitle: "No notes here yet",
+    emptyNotesDesc: "Click New Note to capture thoughts, paste screenshots, or record a short video.",
+    emptySearchTitle: "No matching notes found",
+    emptySearchDesc: "Try a different keyword or clear active category filters.",
+    emptyTrashTitle: "Trash is empty",
+    emptyTrashDesc: "Deleted notes stay here safely so you can restore them before permanent removal.",
+    emptyTrashBtn: "Empty trash",
+
+    // Note Card & Actions
+    untitledNote: "Untitled note",
+    pinnedLabel: "Pinned",
+    pinNote: "Pin to top",
+    unpinNote: "Unpin",
+    moveToTrash: "Move to trash",
+    restoreNote: "Restore note",
+    deleteForever: "Delete permanently",
+    confirmDeleteForever: "Permanently delete this note? On your next Push to GitHub, the markdown file and attached media will be removed from the repo.",
+    confirmEmptyTrash: "Permanently delete all notes in Trash?",
+    exportMarkdown: "Download .md",
+    copyMarkdown: "Copy content",
+    copiedToast: "Copied note content to clipboard",
+
+    // Editor
+    editorTitlePlaceholder: "Note title...",
+    editorBodyPlaceholder: "Write anything, add checklists, paste images, or drop a short video (<= 25MB)...",
+    selectCategories: "Categories",
+    uploadImage: "Add photo",
+    uploadVideo: "Add short video",
+    openCamera: "Camera capture",
+    closeEditor: "Close",
+    savedLocally: "Draft auto-saved locally",
+    pushNowSingle: "Push all to GitHub",
+    attachmentsHeading: "Note media attachments",
+    insertIntoEditor: "Insert inline",
+    removeAttachment: "Remove media",
+    videoLimitHint: "MP4 / WebM up to 25MB",
+    processingMedia: "Optimizing media...",
+
+    // Camera Modal
+    cameraModalTitle: "Take Photo or Record Short Video",
+    cameraPhotoMode: "Photo",
+    cameraVideoMode: "Short Video",
+    cameraTakePhoto: "Capture Photo",
+    cameraStartRecord: "Start Recording",
+    cameraStopRecord: "Stop & Attach Video",
+    cameraSwitchFacing: "Switch camera",
+    cameraPermissionError: "Unable to access Camera/Microphone. Please grant browser permission or upload a file directly.",
+
+    // Category Manager Modal
+    categoryModalTitle: "Manage Categories",
+    categoryModalDesc: "A note can carry multiple categories. Rename, recolor, swap icons, add new ones, or delete any category freely.",
+    categoryNamePlaceholder: "Category name...",
+    categorySaveBtn: "Save",
+    categoryAddBtn: "Create category",
+    categoryDeleteConfirm: "Delete this category? Notes tagged with it will remain safe.",
+    categoryColorLabel: "Color",
+    categoryIconLabel: "Icon",
+
+    // Sync Notifications
+    pushSuccess: "Successfully pushed to GitHub in 1 clean commit!",
+    pullSuccess: "Pulled latest updates from GitHub!",
+    noChangesToPush: "Everything is already synced with GitHub.",
+    videoTooLargeError: "Video exceeds the 25MB limit. Please choose a shorter clip (~15 - 60s).",
+    unsupportedMediaError: "Unsupported file format. Please choose an image or MP4/WebM video.",
+  },
+} as const;
+
+export type Dictionary = (typeof dictionaries)[Language];
